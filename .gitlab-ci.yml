@@ -1,0 +1,13 @@
+stages:
+  - build
+
+
+backups3-rpm:
+  stage: build
+  image: $RPM_BUILD_IMAGE
+  tags:
+    - docker 
+  script:
+    - cd rpmbuild
+    - make
+    - curl --user $NEXUS_USER:$NEXUS_PASSWORD --upload-file RPMS/x86_64/*.rpm  $NEXUS_REPO

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Backup S3
+Comment=Compress, encrypt and upload files to S3
+Exec=backup-s3-gui
+Icon=backup-s3
+Terminal=false
+Categories=Utility;Archiving;
+StartupWMClass=Backup-s3

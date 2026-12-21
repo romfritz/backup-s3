@@ -1,0 +1,15 @@
+.idea
+test.txt
+config_s3.yaml
+__pycache__
+*.pyc
+
+# build artifacts
+*.rpm
+*.deb
+*.log
+rpmbuild/BUILD*/
+rpmbuild/RPMS/
+rpmbuild/SRPMS/
+rpmbuild/SOURCES/
+debbuild/backup-s3/usr/

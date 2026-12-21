@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#1e40af"/>
+    </linearGradient>
+    <linearGradient id="lock" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <!-- fond -->
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#bg)"/>
+  <!-- nuage -->
+  <path d="M70 172
+           a38 38 0 0 1 -2 -76
+           a50 50 0 0 1 94 -14
+           a40 40 0 0 1 28 90 z"
+        fill="#ffffff"/>
+  <!-- fleche d'envoi -->
+  <path d="M128 92 l-26 28 h17 v30 h18 v-30 h17 z" fill="#2563eb"/>
+  <!-- cadenas -->
+  <path d="M160 160 v-14 a22 22 0 0 1 44 0 v14" fill="none" stroke="#1e3a8a" stroke-width="10" stroke-linecap="round"/>
+  <rect x="146" y="158" width="72" height="56" rx="12" fill="url(#lock)" stroke="#1e3a8a" stroke-width="5"/>
+  <circle cx="182" cy="181" r="7" fill="#1e3a8a"/>
+  <rect x="178.5" y="183" width="7" height="16" rx="3" fill="#1e3a8a"/>
+</svg>

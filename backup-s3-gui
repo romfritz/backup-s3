@@ -1,0 +1,10 @@
+#!/bin/sh
+# Copyright (C) 2025-2026 Romain FRITZ
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Created by Romain FRITZ. This file is part of backup-s3, free software
+# distributed under the GNU General Public License, version 3 or later,
+# without any warranty. See the LICENSE file for details.
+
+# Lanceur de l'interface graphique, installe dans /usr/bin
+exec /usr/bin/python3 /usr/lib/backup-s3/backup_gui.py "$@"

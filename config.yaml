@@ -1,0 +1,9 @@
+local:
+  backup_folder:
+  password: ''
+s3:
+  access_key:
+  bucket_location:
+  host_base:
+  host_bucket:
+  secret_key:
