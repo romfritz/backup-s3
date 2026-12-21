@@ -287,7 +287,34 @@ make clean
 ```
 
 Version and release are read from `SPECS/backup-s3.spec`, which also declares the dependencies (`python3-boto3`, `python3-botocore`, `python3-gnupg`, `python3-pyyaml`, `python3-tkinter`, `gnupg2`, `hicolor-icon-theme`; `zenity` recommended, `kdialog` suggested) and build requirements (`make`, `tar`, `gzip`).
-GitLab CI (`.gitlab-ci.yml`, at the repository root) builds the RPM and pushes it to the Nexus repository.
+GitLab CI (`.gitlab-ci.yml`, at the repository root) builds the RPM, signs it and pushes it to the Nexus repository.
+
+#### Signing
+
+Signing needs `rpmsign` (`sudo dnf install rpm-sign`) and a GPG secret key:
+
+```bash
+cd rpmbuild
+make
+make sign RPM_SIGNING_ID=<fingerprint>
+```
+
+`RPM_SIGNING_ID` can be omitted if the key is set in `~/.rpmmacros` (`%_openpgp_sign_id <fingerprint>` for RPM 6, `%_gpg_name <fingerprint>` for RPM 4.x). `RPM_SIGNING_PASS` optionally names a file containing the passphrase, for unattended signing.
+
+To check a package, import the public key, then verify:
+
+```bash
+sudo rpmkeys --import RPM-GPG-KEY-rfritz
+rpmkeys --checksig -v RPMS/x86_64/*.rpm
+```
+
+The CI job needs `rpm-sign` and `gnupg2` in `$RPM_BUILD_IMAGE`, and these GitLab CI/CD variables (protected variables are only available on protected branches and tags):
+
+| Variable | Type | Content |
+|---|---|---|
+| `RPM_SIGNING_KEY` | File | ASCII-armored secret key |
+| `RPM_SIGNING_PASS` | File | passphrase of the key |
+| `RPM_SIGNING_ID` | Variable | fingerprint of the key |
 
 ### DEB
 

@@ -10,4 +10,8 @@ backups3-rpm:
   script:
     - cd rpmbuild
     - make
-    - curl --user $NEXUS_USER:$NEXUS_PASSWORD --upload-file RPMS/x86_64/*.rpm  $NEXUS_REPO
+    # RPM_SIGNING_KEY and RPM_SIGNING_PASS are "File" variables, RPM_SIGNING_ID the key fingerprint
+    - export GNUPGHOME="$(mktemp -d)"
+    - gpg --batch --import "$RPM_SIGNING_KEY"
+    - make sign
+    - curl --fail --user $NEXUS_USER:$NEXUS_PASSWORD --upload-file RPMS/x86_64/*.rpm  $NEXUS_REPO

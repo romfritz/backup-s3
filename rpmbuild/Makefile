@@ -10,6 +10,8 @@ SRC_PATH        := SOURCES/$(NAME)
 TARBALL         := SOURCES/$(NAME)-$(VERSION).tar.gz
 TAR_FILES	:= usr
 
+.PHONY: all prepare_env tarball rpm sign clean
+
 all: rpm
 
 prepare_env:
@@ -42,6 +44,16 @@ rpm: prepare_env tarball
 	#@rpmbuild --quiet --define "_topdir ${PWD}" --clean -bb $(SPECFILE) >> $(NAME).log
 	rpmbuild --define "_topdir ${PWD}" --define "rpmlib > 4.6.0-1"  --clean -bb $(SPECFILE) >> $(NAME).log
 	@ls -l RPMS/*/*
+
+# Sign the built RPMs. Key: RPM_SIGNING_ID (fingerprint), else the one in ~/.rpmmacros.
+# RPM_SIGNING_PASS: optional passphrase file, for unattended signing (CI).
+# _openpgp_sign_id is read by RPM 6, _gpg_name by RPM 4.x.
+sign:
+	@ls RPMS/*/*.rpm >/dev/null 2>&1 || { echo "no RPM to sign: run make first" >&2; exit 1; }
+	@rpmsign \
+		$(if $(RPM_SIGNING_ID),--define "_openpgp_sign_id $(RPM_SIGNING_ID)" --define "_gpg_name $(RPM_SIGNING_ID)") \
+		$(if $(RPM_SIGNING_PASS),--define "_gpg_sign_cmd_extra_args --batch --pinentry-mode loopback --passphrase-file $(RPM_SIGNING_PASS)") \
+		--addsign RPMS/*/*.rpm
 
 clean:
 	@rm -rf BUILD* RPMS SRPMS SOURCES *.log
