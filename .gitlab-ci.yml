@@ -18,3 +18,4 @@ backups3-rpm:
     - gpg --batch --import "$RPM_SIGNING_KEY"
     - make sign
     - curl --fail --user $NEXUS_USER:$NEXUS_PASSWORD --upload-file RPMS/x86_64/*.rpm  $NEXUS_REPO
+    - curl --fail --user $NEXUS_USER:$NEXUS_PASSWORD --upload-file RPMS/x86_64/*.rpm  $NEXUS_REPO_OFF
