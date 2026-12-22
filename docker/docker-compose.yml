@@ -1,0 +1,14 @@
+# Site web de présentation de Backup S3
+# Les fichiers de web/ doivent être copiés dans /opt/bs3web sur l'hôte.
+# Démarrage : docker compose up -d   (depuis ce dossier)
+services:
+  bs3web:
+    image: php:8.4-apache
+    container_name: bs3web
+    restart: unless-stopped
+    ports:
+      - "8090:80"
+    volumes:
+      # Sources du site, en lecture seule (z : étiquette SELinux partagée, ignorée sans SELinux)
+      - /opt/bs3web:/var/www/html:ro,z
+      - ./apache.conf:/etc/apache2/conf-enabled/bs3web.conf:ro,z
