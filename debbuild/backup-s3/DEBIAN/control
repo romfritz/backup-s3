@@ -1,5 +1,5 @@
 Package: backup-s3
-Version: 1.6
+Version: 1.6-3
 Section: utils
 Priority: optional
 Architecture: all

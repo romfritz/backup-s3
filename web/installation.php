@@ -18,7 +18,7 @@ $r = $site['release'];
         <h3>Fedora / RHEL</h3>
         <pre><code>sudo dnf install ./backup-s3-<?= e("$v-$r") ?>.x86_64.rpm</code></pre>
         <h3>Debian / Ubuntu</h3>
-        <pre><code>sudo apt install ./backup-s3_<?= e($v) ?>_all.deb</code></pre>
+        <pre><code>sudo apt install ./backup-s3_<?= e("$v-$r") ?>_all.deb</code></pre>
         <p>
             Les dépendances sont installées automatiquement. Les paquets fournissent les commandes
             <code>backup-s3</code> et <code>backup-s3-gui</code>, ainsi qu'une entrée

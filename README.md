@@ -47,8 +47,8 @@ backup_s3/
 ### From a package (recommended)
 
 ```bash
-sudo dnf install ./backup-s3-1.6-1.x86_64.rpm      # Fedora / RHEL
-sudo apt install ./backup-s3_1.6_all.deb           # Debian / Ubuntu
+sudo dnf install ./backup-s3-1.6-3.x86_64.rpm      # Fedora / RHEL
+sudo apt install ./backup-s3_1.6-3_all.deb         # Debian / Ubuntu
 ```
 
 The packages install the code in `/usr/lib/backup-s3/`, the `backup-s3` and `backup-s3-gui` commands in `/usr/bin/`, and a "Backup S3" entry in the application menu. Dependencies are installed automatically.
@@ -289,7 +289,7 @@ make clean
 ```
 
 Version and release are read from `SPECS/backup-s3.spec`, which also declares the dependencies (`python3-boto3`, `python3-botocore`, `python3-gnupg`, `python3-pyyaml`, `python3-tkinter`, `gnupg2`, `hicolor-icon-theme`; `zenity` recommended, `kdialog` suggested) and build requirements (`make`, `tar`, `gzip`).
-GitLab CI (`.gitlab-ci.yml`, at the repository root) builds the RPM, signs it and pushes it to the Nexus repository. It only runs when a tag is pushed (e.g. `1.6-1`).
+GitLab CI (`.gitlab-ci.yml`, at the repository root) builds the RPM (signed, pushed to Nexus) and the DEB (kept as a job artifact, and pushed to the Nexus APT repository named by `NEXUS_APT_REPO` if set). It only runs when a tag is pushed (e.g. `1.6-3`).
 
 #### Signing
 
