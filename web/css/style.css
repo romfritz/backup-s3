@@ -68,6 +68,11 @@ pre code { background: none; padding: 0; color: inherit; font-size: .88em; }
 .main-nav a { color: var(--text); text-decoration: none; padding: 6px 12px; border-radius: 6px; font-size: .95rem; }
 .main-nav a:hover { background: var(--blue-light); color: var(--blue); }
 .main-nav a.active { background: var(--blue); color: #fff; }
+.lang-switch { display: flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.lang-switch a { padding: 4px 10px; font-size: .8rem; font-weight: 600; color: var(--muted); text-decoration: none; }
+.lang-switch a + a { border-left: 1px solid var(--border); }
+.lang-switch a:hover { background: var(--blue-light); color: var(--blue); }
+.lang-switch a.active { background: var(--blue-dark); color: #fff; }
 
 /* Héros */
 .hero { background: linear-gradient(160deg, #3b82f6 0%, #1e40af 100%); color: #fff; padding: 72px 0; }

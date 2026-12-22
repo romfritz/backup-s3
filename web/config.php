@@ -15,14 +15,9 @@ $site = [
     'gpg_key_url' => 'https://nexus.romainfritz.fr/repository/perso/rpm/RPM-GPG-KEY-rfritz',
 ];
 
-// Pages affichées dans le menu : fichier => libellé
-$pages = [
-    'index.php'          => 'Accueil',
-    'fonctionnalites.php' => 'Fonctionnalités',
-    'installation.php'   => 'Installation',
-    'utilisation.php'    => 'Utilisation',
-    'telechargement.php' => 'Téléchargement',
-];
+// Pages affichées dans le menu, dans l'ordre (libellés : nav.<page> dans inc/i18n.php,
+// contenu : content/<langue>/<page>.php)
+$pages = ['index.php', 'fonctionnalites.php', 'installation.php', 'utilisation.php', 'telechargement.php'];
 
 // Échappe une valeur pour l'affichage HTML
 function e($value)
