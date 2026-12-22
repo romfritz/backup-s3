@@ -18,6 +18,10 @@ prepare_env:
 	@install -m 644 ../icons/*.png $(NAME)/usr/lib/$(NAME)/icons/
 	@install -D -m 644 ../icons/backup-s3.svg $(NAME)/usr/share/icons/hicolor/scalable/apps/$(NAME).svg
 	@for s in 32 64 128 256; do install -D -m 644 ../icons/backup-s3-$$s.png $(NAME)/usr/share/icons/hicolor/$${s}x$${s}/apps/$(NAME).png; done
+	@# Normalize permissions: the CI checkout may use umask 000 (777 dirs, 666 files)
+	@find $(NAME) -type d -exec chmod 755 {} +
+	@find $(NAME) -type f -exec chmod 644 {} +
+	@chmod 755 $(NAME)/usr/bin/$(NAME) $(NAME)/usr/bin/$(NAME)-gui
 
 deb: prepare_env
 	@dpkg-deb -b --root-owner-group $(NAME) $(NAME)_$(VERSION)_all.deb
