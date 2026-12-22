@@ -50,6 +50,16 @@ rpmkeys --checksig -v backup-s3-<?= e("$v-$r") ?>.x86_64.rpm</code></pre>
 <section class="section">
     <div class="container">
         <h2>Sous Windows</h2>
+        <h3>Exécutables prêts à l'emploi (recommandé)</h3>
+        <ol>
+            <li>Installez <a href="https://gpg4win.org">Gpg4win</a>, qui fournit le programme <code>gpg</code>.</li>
+            <li>Téléchargez <code>backup-s3-<?= e("$v-$r") ?>-windows.zip</code> sur la <a href="telechargement.php">page de téléchargement</a> et décompressez-le où vous voulez. Gardez le dossier entier : les <code>.exe</code> ont besoin du dossier <code>_internal</code> placé à côté.</li>
+            <li>Lancez <code>backup-s3-gui.exe</code> (double-clic) pour l'interface graphique, ou <code>backup-s3.exe -s3 &lt;bucket&gt; -st &lt;hot|cold&gt; ...</code> dans un terminal.</li>
+        </ol>
+        <p>Python n'est pas nécessaire.</p>
+        <div class="note">Les exécutables ne sont pas signés : au premier lancement, Windows SmartScreen peut afficher un avertissement. Cliquez sur « Informations complémentaires » puis « Exécuter quand même ».</div>
+
+        <h3>Depuis les sources</h3>
         <ol>
             <li>Installez <a href="https://www.python.org/downloads/windows/">Python 3</a> (Tkinter inclus) et <a href="https://gpg4win.org">Gpg4win</a>.</li>
             <li>Installez les modules Python :

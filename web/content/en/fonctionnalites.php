@@ -7,7 +7,7 @@ $features = [
     ['🖥️', 'Graphical interface', "Multiple selection of files and folders, progress bars, coloured log, clean stop after the current file, configuration tab."],
     ['⌨️', 'Command line', "Simple options (-s3, -st, -sf, -k) and an exit code you can rely on in scripts, cron or systemd timers."],
     ['🛡️', 'Error tolerant', "Each source is processed on its own. If an upload fails, the encrypted file is kept so it can be re-uploaded by hand."],
-    ['🐧', 'Linux and Windows', "Signed RPM and DEB packages for Linux; runs from source on Windows with Gpg4win."],
+    ['🐧', 'Linux and Windows', "Signed RPM and DEB packages for Linux; ready-made executables for Windows (with Gpg4win)."],
     ['🔑', 'Protected configuration files', "~/.config_s3.yaml and ~/.s3cfg are created with mode 600 (or a restricted ACL on Windows)."],
 ];
 ?>

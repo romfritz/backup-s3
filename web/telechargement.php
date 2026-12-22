@@ -3,7 +3,7 @@ require_once __DIR__ . '/inc/i18n.php';
 
 // Lists the packages dropped in the download folder, newest first
 $dir   = __DIR__ . '/' . $site['downloads'];
-$types = ['rpm' => 'Fedora / RHEL (RPM)', 'deb' => 'Debian / Ubuntu (DEB)', 'zip' => 'Windows / sources (ZIP)', 'gz' => 'Sources (tar.gz)'];
+$types = ['rpm' => 'Fedora / RHEL (RPM)', 'deb' => 'Debian / Ubuntu (DEB)', 'zip' => 'Windows (ZIP)', 'gz' => 'Sources (tar.gz)'];
 $files = [];
 
 if (is_dir($dir)) {

@@ -7,7 +7,7 @@ $features = [
     ['🖥️', 'Interfaccia grafica', "Selezione multipla di file e cartelle, barre di avanzamento, log colorato, arresto pulito dopo il file in corso, scheda di configurazione."],
     ['⌨️', 'Riga di comando', "Opzioni semplici (-s3, -st, -sf, -k) e un codice di uscita utilizzabile in script, cron o timer systemd."],
     ['🛡️', 'Robusto agli errori', "Ogni sorgente viene elaborata in modo indipendente. Se l'invio fallisce, il file cifrato viene conservato per un nuovo invio manuale."],
-    ['🐧', 'Linux e Windows', "Pacchetti RPM firmati e DEB per Linux; su Windows si esegue dai sorgenti con Gpg4win."],
+    ['🐧', 'Linux e Windows', "Pacchetti RPM firmati e DEB per Linux; eseguibili pronti all'uso per Windows (con Gpg4win)."],
     ['🔑', 'File di configurazione protetti', "~/.config_s3.yaml e ~/.s3cfg vengono creati con permessi 600 (o con un'ACL ristretta su Windows)."],
 ];
 ?>
