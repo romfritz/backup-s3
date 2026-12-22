@@ -75,7 +75,15 @@ The scripts are then run with `python3 backup.py ...` or `python3 backup_gui.py`
 
 ### On Windows
 
-There is no installer: the scripts run from source.
+#### Ready-made executables (recommended)
+
+1. Install [Gpg4win](https://gpg4win.org) for the `gpg` program.
+2. Unzip `backup-s3-<version>-windows.zip` anywhere and keep the folder as a whole (the `.exe` files need the `_internal` folder next to them).
+3. Use `backup-s3-gui.exe` (double-click) for the graphical interface, or `backup-s3.exe -s3 <bucket> -st <hot|cold> ...` from a terminal.
+
+Python is not needed. The executables are not signed: Windows SmartScreen may warn on first launch (*More info* → *Run anyway*).
+
+#### From source
 
 1. Install [Python 3](https://www.python.org/downloads/windows/) (Tkinter is included) and [Gpg4win](https://gpg4win.org) for the `gpg` program.
 2. Install the Python modules:
@@ -289,7 +297,7 @@ make clean
 ```
 
 Version and release are read from `SPECS/backup-s3.spec`, which also declares the dependencies (`python3-boto3`, `python3-botocore`, `python3-gnupg`, `python3-pyyaml`, `python3-tkinter`, `gnupg2`, `hicolor-icon-theme`; `zenity` recommended, `kdialog` suggested) and build requirements (`make`, `tar`, `gzip`).
-GitLab CI (`.gitlab-ci.yml`, at the repository root) builds the RPM (signed, pushed to Nexus) and the DEB (kept as a job artifact, and pushed to the Nexus APT repository named by `NEXUS_APT_REPO` if set). It only runs when a tag is pushed (e.g. `1.6-4`).
+GitLab CI (`.gitlab-ci.yml`, at the repository root) builds the RPM (signed, pushed to Nexus), the DEB (kept as a job artifact, and pushed to the Nexus APT repository named by `NEXUS_APT_REPO` if set) and the Windows zip (kept as a job artifact, and pushed to the Nexus raw repository folder named by `NEXUS_WINDOWS_REPO` if set). It only runs when a tag is pushed (e.g. `1.6-5`).
 
 #### Signing
 
@@ -329,6 +337,18 @@ make clean
 Version and dependencies (`python3-boto3`, `python3-botocore`, `python3-gnupg`, `python3-yaml`, `python3-tk`, `gnupg`, `hicolor-icon-theme`; `zenity` recommended, `kdialog` suggested) are read from `debbuild/backup-s3/DEBIAN/control`.
 
 > For a new version, change the number in both `rpmbuild/SPECS/backup-s3.spec` and `debbuild/backup-s3/DEBIAN/control`.
+
+### Windows
+
+The executables are built with PyInstaller, in the Windows Python of a Wine container ([`tobix/pywine`](https://hub.docker.com/r/tobix/pywine)): no Windows machine is needed.
+
+```bash
+podman run --rm -v "$PWD":/src:Z -w /src/windows docker.io/tobix/pywine:3.12 \
+    sh -c 'apt-get update -qq && apt-get install -y -qq make && make'
+# → windows/backup-s3-<version>-<release>-windows.zip
+```
+
+`windows/backup-s3.spec` builds `backup-s3.exe` (console) and `backup-s3-gui.exe` (no console) into one folder, with `config.yaml`, the icons and `s3cfg_skel`. Version and release are read from `rpmbuild/SPECS/backup-s3.spec`; build dependencies are in `windows/requirements.txt`. GnuPG is not bundled: Gpg4win stays a requirement.
 
 ---
 

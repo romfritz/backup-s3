@@ -13,3 +13,8 @@ rpmbuild/RPMS/
 rpmbuild/SRPMS/
 rpmbuild/SOURCES/
 debbuild/backup-s3/usr/
+
+# Windows build
+windows/build/
+windows/dist/
+*.zip
