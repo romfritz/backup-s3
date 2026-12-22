@@ -19,3 +19,29 @@ backups3-rpm:
     - make sign
     - curl --fail --user $NEXUS_USER:$NEXUS_PASSWORD --upload-file RPMS/x86_64/*.rpm  $NEXUS_REPO
     - curl --fail --user $NEXUS_USER:$NEXUS_PASSWORD --upload-file RPMS/x86_64/*.rpm  $NEXUS_REPO_OFF
+
+
+backups3-deb:
+  stage: build
+  image: debian:stable-slim
+  tags:
+    - docker
+  # Only a tag publishes a package
+  rules:
+    - if: $CI_COMMIT_TAG
+  before_script:
+    - apt-get update -qq
+    - apt-get install -y -qq --no-install-recommends make curl ca-certificates
+  script:
+    - cd debbuild
+    - make
+    - dpkg-deb --info backup-s3_*_all.deb
+    # NEXUS_APT_REPO: URL of a Nexus "apt (hosted)" repository; the upload is skipped if it is not set
+    - |
+      if [ -n "$NEXUS_APT_REPO" ]; then
+        curl --fail --user "$NEXUS_USER:$NEXUS_PASSWORD" -H "Content-Type: multipart/form-data" --data-binary @"$(ls backup-s3_*_all.deb)" "$NEXUS_APT_REPO"
+      fi
+  artifacts:
+    name: "backup-s3-deb-$CI_COMMIT_TAG"
+    paths:
+      - debbuild/backup-s3_*_all.deb
