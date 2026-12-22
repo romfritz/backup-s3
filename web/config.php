@@ -4,7 +4,7 @@
 $site = [
     'name'        => 'Backup S3',
     'version'     => '1.6',
-    'release'     => '4',
+    'release'     => '5',
     'author'      => 'Romain FRITZ',
     'author_url'  => 'https://www.romainfritz.fr',
     // Lien vers le dépôt du code source (laisser vide pour masquer le lien)

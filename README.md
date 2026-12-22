@@ -47,8 +47,8 @@ backup_s3/
 ### From a package (recommended)
 
 ```bash
-sudo dnf install ./backup-s3-1.6-4.x86_64.rpm      # Fedora / RHEL
-sudo apt install ./backup-s3_1.6-4_all.deb         # Debian / Ubuntu
+sudo dnf install ./backup-s3-1.6-5.x86_64.rpm      # Fedora / RHEL
+sudo apt install ./backup-s3_1.6-5_all.deb         # Debian / Ubuntu
 ```
 
 The packages install the code in `/usr/lib/backup-s3/`, the `backup-s3` and `backup-s3-gui` commands in `/usr/bin/`, and a "Backup S3" entry in the application menu. Dependencies are installed automatically.

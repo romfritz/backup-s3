@@ -2,7 +2,7 @@
 
 Name: backup-s3
 Version: 1.6
-Release: 4
+Release: 5
 Summary: backup to scaleway s3
 Vendor: Romain FRITZ
 Packager: Romain FRITZ <pro@romainfritz.fr>
@@ -55,6 +55,11 @@ This package contains configuration files and script to update on s3 scaleway
 /usr/lib/backup-s3
 
 %changelog
+* Tue Dec 22 2026 Romain FRITZ <pro@romainfritz.fr>
+ - RELEASE 1.6-5
+ - executables Windows (PyInstaller sous Wine) generes par la CI
+ - ligne de commande : message clair au lieu d une trace si gpg est absent
+
 * Tue Dec 22 2026 Romain FRITZ <pro@romainfritz.fr>
  - RELEASE 1.6-4
  - paquet .deb : droits des fichiers normalises (build CI avec umask 000)
