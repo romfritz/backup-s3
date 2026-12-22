@@ -180,7 +180,11 @@ def main():
     conf = load_config()
 
     password = conf["local"].get("password") or ask_for_password()
-    backup_folder = prepare_environment(conf)
+    try:
+        backup_folder = prepare_environment(conf)
+    except (RuntimeError, OSError) as e:
+        # gpg missing, working folder or ~/.s3cfg not writable: a message, not a traceback
+        sys.exit(f"ERROR: {e}")
 
     failures = []
     for source in args.remaining_args:
