@@ -59,8 +59,14 @@ class BackupGUI(tk.Tk):
         self.worker = None
         self.stop_requested = threading.Event()
 
+        # Packed before the notebook so it stays visible when the window shrinks
+        bottom = ttk.Frame(self)
+        bottom.pack(side="bottom", fill="x", padx=8, pady=(0, 8))
+        ttk.Button(bottom, text="Quit", command=self.on_close).pack(side="right")
+        self.bind_all("<Control-q>", lambda e: self.on_close())
+
         notebook = ttk.Notebook(self)
-        notebook.pack(fill="both", expand=True, padx=8, pady=8)
+        notebook.pack(fill="both", expand=True, padx=8, pady=(8, 4))
         self.backup_tab = ttk.Frame(notebook, padding=8)
         self.config_tab = ttk.Frame(notebook, padding=8)
         notebook.add(self.backup_tab, text="Backup")

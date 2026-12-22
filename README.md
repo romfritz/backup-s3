@@ -155,6 +155,8 @@ python3 backup_gui.py    # from source
 - *Save* writes the file (mode 600) and reports required fields that are still empty; *Reload* reads the file again.
 - A backup uses the values shown in the form, even if they have not been saved.
 
+The **Quit** button at the bottom of the window (or `Ctrl+Q`) closes the program, from either tab. Like closing the window, it asks for confirmation if a backup is running.
+
 The interface relies on the same functions as the command line (`backup.backup_one`). The backup runs in a separate thread, which keeps the window responsive.
 
 ---
